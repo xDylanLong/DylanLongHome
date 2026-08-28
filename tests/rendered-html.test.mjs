@@ -5,12 +5,10 @@ import test from "node:test";
 const templateRoot = new URL("../", import.meta.url);
 
 async function render(pathname = "/") {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
+  const workerUrl = new URL("../.vercel/output/functions/__server.func/index.mjs", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}-${pathname}`);
   const { default: worker } = await import(workerUrl.href);
-  return worker.fetch(new Request(`http://localhost${pathname}`, { headers: { accept: "text/html" } }), {
-    ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) },
-  }, { waitUntil() {}, passThroughOnException() {} });
+  return worker.fetch(new Request(`http://localhost${pathname}`, { headers: { accept: "text/html" } }), { waitUntil() {} });
 }
 
 test("server-renders the English-first personal homepage", async () => {
@@ -18,7 +16,7 @@ test("server-renders the English-first personal homepage", async () => {
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
-  assert.match(html, /<title>Dylan Long — Founder of SnapSnap<\/title>/i);
+  assert.match(html, /<title>Dylan Long - Founder of SnapSnap<\/title>/i);
   assert.match(html, /class="site-frame"/);
   assert.match(html, /Founder of SnapSnap/);
   assert.match(html, /Explore projects/);
