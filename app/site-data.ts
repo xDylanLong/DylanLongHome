@@ -71,7 +71,7 @@ export const siteCopy = {
       companyPath: ["AI camera", "Market research", "Social media automation", "Customer acquisition"],
       companyImageAlt: "Dylan and the SnapSnap team reviewing a prototype",
       experimentImageAlt: "Dylan fitting a colorful part onto a small wheeled prototype",
-      featuredTitle: "Selected projects",
+      featuredTitle: "Core Projects",
       allProjects: "All projects",
       sceneTitle: "Build in public",
       sceneDescription: "I share how I build and test ideas on GitHub and X.",
