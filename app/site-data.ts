@@ -1,66 +1,116 @@
 export type Language = "en" | "zh";
 export type Localized = { en: string; zh: string };
 
-export type Project = {
-  id: string;
-  title: string;
-  description: Localized;
-  type: Localized;
-  year: string;
-  href: string;
-  lastUpdated?: string;
-  image?: string;
-  tone: "blue" | "orange" | "paper" | "ink";
-  featured?: boolean;
-};
+export const siteUrl = "https://www.whoisdylanlong.com";
+export const dylanAvatar = { src: "/dylan-ip/avatar.webp", width: 512, height: 512 };
+export const homeHeroImage = { src: "/dylan-ip/workbench-cover.webp", width: 1122, height: 1402 };
+
+type ProjectDetails = { id: string; title: string; description: Localized; tone: "blue" | "orange" | "paper" | "ink" };
+export type Project = ProjectDetails & (
+  | { href: string; image: string }
+  | { href?: never; image?: never }
+);
 
 export const socialLinks = [
-  { key: "douyin", label: { en: "Douyin", zh: "抖音" }, href: "https://www.douyin.com/", icon: "/social/douyin.svg" },
-  { key: "xiaohongshu", label: { en: "Xiaohongshu", zh: "小红书" }, href: "https://www.xiaohongshu.com/", icon: "/social/xiaohongshu.svg" },
-  { key: "github", label: { en: "GitHub", zh: "GitHub" }, href: "https://github.com/xDylanLong", icon: "/social/github.svg" },
-  { key: "x", label: { en: "X / Twitter", zh: "X / Twitter" }, href: "https://x.com/xDylanLong", icon: "/social/x.svg" },
+  { key: "github", label: "GitHub", href: "https://github.com/xDylanLong", icon: "/social/github.svg" },
+  { key: "x", label: "X", href: "https://x.com/xDylanLong", icon: "/social/x.svg" },
 ] as const;
 
-export const projects: Project[] = [
-  { id: "safeclaw-top", title: "SafeClaw", description: { en: "The first AI acquisition team for a solo founder: a coordinated set of AI employees for customer profiling, social-lead collection, automated DMs, content production, and review loops.", zh: "超级个体的第一个获客团队：一组协同工作的 AI 员工，持续推进客户画像、社媒线索采集、自动私信、内容生产和业务复盘。" }, type: { en: "Product / AI employees", zh: "产品 / AI 员工" }, year: "2026", lastUpdated: "2026-07-08", href: "https://www.safeclaw.top/", image: "/project-media/safeclaw-dashboard.jpg", tone: "blue", featured: true },
-  { id: "dsh-snapmarketing", title: "dsh-SnapMarketing", description: { en: "A marketing-focused plugin hub for DeepSeek Harness. Discover, install, and use a growing collection of plugins that turn agent work into practical marketing automation.", zh: "面向 DeepSeek Harness 的营销自动化插件中心：发现、安装并使用不断增长的插件集合，把 Agent 工作变成真正能跑起来的营销自动化。" }, type: { en: "Product / AI tools", zh: "产品 / AI 工具" }, year: "2026", lastUpdated: "2026-08-19", href: "https://www.dsh-snapmarketing.com/", image: "/project-media/snapmarketing-product.jpg", tone: "ink", featured: true },
-  { id: "dsh-northstar", title: "dsh-northstar", description: { en: "A decision layer for DeepSeek Harness that asks whether the next action is still aligned with the work's north-star outcome. It makes alignment visible, reviewable, and adjustable inside the tool loop.", zh: "DeepSeek Harness 里的决策层：每次下一步动作前，都检查它是否仍然对齐工作的北极星结果，让目标对齐在工具循环里可见、可复核、可调整。" }, type: { en: "Open source / Harness", zh: "开源 / Harness" }, year: "2026", lastUpdated: "2026-08-21", href: "https://github.com/xDylanLong/dsh-northstar", image: "/project-media/northstar-score.png", tone: "paper", featured: true },
-  { id: "x-pilot", title: "x-pilot", description: { en: "Find the high-signal accounts and posts worth replying to, then keep your brand active with generated replies, reply rules, and reusable style templates.", zh: "找到值得回复的高信号账号和帖子，再用回复生成、回复规则和可复用的风格模板，让品牌持续活跃在 X 的关键讨论里。" }, type: { en: "Product / X growth", zh: "产品 / X 增长" }, year: "2026", href: "https://landing.x-pilot.social/", image: "/project-media/x-pilot-logo.jpg", tone: "blue", featured: true },
-  { id: "snapseeker", title: "SnapSeeker", description: { en: "Turn a rough idea into a sharper MVP direction with competitor research, market signals, user insight, and a usable PRD that gives an AI agent clear context and constraints.", zh: "把模糊想法变成更清晰的 MVP 方向：结合竞品调研、市场趋势和用户洞察，输出一份能直接给 AI Agent 使用的 PRD 上下文与约束。" }, type: { en: "Product / Research", zh: "产品 / 调研" }, year: "2026", href: "https://seeker.x-pilot.social/", image: "/project-media/snapseeker-home.png", tone: "ink", featured: true },
-  { id: "producthot", title: "ProductHot", description: { en: "A transparent product-insight feed that brings together Product Hunt, Hacker News, developer launches, community conversations, and technical trends for product discovery.", zh: "一个透明的产品灵感平台，聚合 Product Hunt、Hacker News、开发者自荐、社区讨论和技术趋势，用来发现产品机会。" }, type: { en: "Product / Discovery", zh: "产品 / 发现" }, year: "2026", href: "https://www.producthot.top/", image: "/project-media/producthot-logo.svg", tone: "paper", featured: true },
-  { id: "prompttweets", title: "PromptTweets", description: { en: "A daily window into the latest AI image-generation prompts from Twitter, helping creators discover what is trending and turn inspiration into the next visual experiment.", zh: "每天收集来自 Twitter 的最新 AI 图片生成提示词，帮助创作者发现正在流行的表达方式，把灵感变成下一个视觉实验。" }, type: { en: "Content / AI prompts", zh: "内容 / AI 提示词" }, year: "2026", href: "https://prompt-tweets.x-pilot.social/", image: "/project-media/prompt-tweets-logo.png", tone: "orange", featured: true },
-  { id: "xiao-gecko", title: "Xiao Gecko Illustrations", description: { en: "A visual skill that turns abstract Chinese content into memorable scenes.", zh: "把抽象中文内容变成容易记住的视觉场景。" }, type: { en: "Open source / Visual AI", zh: "开源 / 视觉 AI" }, year: "2026", lastUpdated: "2026-08-24", href: "https://github.com/xDylanLong/xiao-gecko-illustrations", image: "/dylanlong-pet-badge.png", tone: "orange" },
-  { id: "dylan-video-to-srt", title: "Dylan Video to SRT", description: { en: "Local transcription for Douyin videos and Chinese captions.", zh: "下载抖音视频并在本地生成中文字幕。" }, type: { en: "Open source / Social AI", zh: "开源 / 社媒 AI" }, year: "2026", lastUpdated: "2026-08-15", href: "https://github.com/xDylanLong/dylan-video-to-srt", image: "/project-media/dylan-video-to-srt-cover.png", tone: "orange" },
-  { id: "dylan-content-review", title: "Dylan Content Review", description: { en: "A review system for topics, titles, scripts, and audience resonance.", zh: "诊断选题、标题、脚本和受众共鸣的内容复盘工具。" }, type: { en: "Open source / Content AI", zh: "开源 / 内容 AI" }, year: "2026", lastUpdated: "2026-08-26", href: "https://github.com/xDylanLong/dylan-content-review", image: "/project-media/dylan-content-review-cover.png", tone: "blue" },
-  { id: "dylan-content-creation", title: "Dylan Content Creation", description: { en: "Plain-language writing and speaking workflows for technical ideas.", zh: "把技术和产品讲成大白话的写作与口播工作流。" }, type: { en: "Open source / Content AI", zh: "开源 / 内容 AI" }, year: "2026", lastUpdated: "2026-08-26", href: "https://github.com/xDylanLong/dylan-content-creation", image: "/project-media/dylan-content-creation-cover.png", tone: "paper" },
-  { id: "dylan-cover-generator", title: "Dylan Cover Generator", description: { en: "A system for making high-impact vertical social covers.", zh: "用于生成高点击竖版社媒封面的工具。" }, type: { en: "Open source / Social AI", zh: "开源 / 社媒 AI" }, year: "2026", lastUpdated: "2026-08-12", href: "https://github.com/xDylanLong/dylan-cover-generator", image: "/project-media/dylan-cover-generator-cover.png", tone: "orange" },
-  { id: "dylan-image-cleaner", title: "Dylan Image Cleaner", description: { en: "Privacy-friendly cleanup for images, video, and upload metadata.", zh: "清理图片、视频和上传元数据的隐私工具。" }, type: { en: "Open source / Utility", zh: "开源 / 工具" }, year: "2026", lastUpdated: "2026-08-12", href: "https://github.com/xDylanLong/dylan-image-cleaner", image: "/project-media/dylan-image-cleaner-cover.png", tone: "ink" },
-  { id: "dylan-auto-publish", title: "Dylan Auto Publish", description: { en: "An experiment in making social publishing more repeatable.", zh: "让社媒发布变得更可重复的自动化实验。" }, type: { en: "Open source / Automation", zh: "开源 / 自动化" }, year: "2026", lastUpdated: "2026-08-19", href: "https://github.com/xDylanLong/dylan-auto-publish", image: "/project-media/dylan-auto-publish-cover.png", tone: "blue" },
-  { id: "dylan-countdown", title: "Dylan Countdown Video", description: { en: "Simple focus and countdown videos made for real use.", zh: "为真实使用场景制作的专注和倒计时视频。" }, type: { en: "Open source / Video", zh: "开源 / 视频" }, year: "2026", lastUpdated: "2026-08-19", href: "https://github.com/xDylanLong/dylan-countdown-video", image: "/project-media/dylan-countdown-cover.png", tone: "paper" },
-  { id: "xiaomi-band", title: "Xiaomi Band Codex Notify", description: { en: "A small bridge from computer tasks to wrist notifications.", zh: "把电脑任务完成状态送到手环上的通知工具。" }, type: { en: "Open source / Hardware", zh: "开源 / 硬件" }, year: "2026", lastUpdated: "2026-08-18", href: "https://github.com/xDylanLong/xiaomi-band-codex-notify", image: "/project-media/xiaomi-band-cover.png", tone: "orange" },
-];
+export const coreAgents = [
+  { id: "seo-super-agent", title: "SEO Super Agent", description: { en: "A 24/7 autonomous AI agent that audits websites, researches keywords, and runs authorized SEO improvements.", zh: "24 小时自主运行的 AI Agent，检查网站、研究关键词并执行已授权的 SEO 优化。" }, tone: "blue" },
+  { id: "geo-super-agent", title: "GEO Super Agent", description: { en: "A 24/7 autonomous AI agent that tracks mentions and citations in AI search, then tests ways to improve them.", zh: "24 小时自主运行的 AI Agent，追踪 AI 搜索中的品牌提及和引用，并复测改进效果。" }, tone: "orange" },
+] satisfies Project[];
 
-export const featuredProjectIds = ["safeclaw-top", "dsh-snapmarketing", "dsh-northstar", "x-pilot", "snapseeker", "producthot", "prompttweets"] as const;
+export const videoProjects = [
+  { id: "launchry", title: "Launchry", description: { en: "Make editable product launch and demo videos with your AI agent.", zh: "用 AI Agent 制作可编辑的产品发布视频和功能演示。" }, href: "https://launchry.dev/", image: "/project-media/launchry-logo.svg", tone: "paper" },
+  { id: "loretry", title: "Loretry", description: { en: "Turn articles, notes, or scripts into animated explainer videos.", zh: "把文章、笔记或脚本做成动画讲解视频。" }, href: "https://loretry.dev/", image: "/project-media/loretry-logo.svg", tone: "blue" },
+  { id: "scenry", title: "Scenry", description: { en: "Edit social videos from recordings and narration with your AI agent.", zh: "用 AI Agent 把录屏和旁白剪成社媒视频。" }, href: "https://scenry.dev/", image: "/project-media/scenry-logo.svg", tone: "orange" },
+] satisfies Project[];
+
+export const otherProjects: Project[] = [
+  { id: "safeclaw-top", title: "SafeClaw", description: { en: "AI teammates that find leads, create content, and follow up.", zh: "让 AI 员工找线索、做内容、跟进客户。" }, href: "https://www.safeclaw.top/", image: "/project-media/safeclaw-dashboard.webp", tone: "blue" },
+  { id: "dsh-snapmarketing", title: "dsh-SnapMarketing", description: { en: "Marketing plugins for DeepSeek Harness.", zh: "给 DeepSeek Harness 用的营销插件库。" }, href: "https://www.dsh-snapmarketing.com/", image: "/project-media/snapmarketing-product.webp", tone: "ink" },
+  { id: "dsh-northstar", title: "dsh-northstar", description: { en: "Check whether an agent’s next action serves its goal.", zh: "检查 Agent 的下一步是否符合当前目标。" }, href: "https://github.com/xDylanLong/dsh-northstar", image: "/project-media/northstar-score.webp", tone: "paper" },
+  { id: "x-pilot", title: "x-pilot", description: { en: "Find conversations worth joining on X and draft replies.", zh: "在 X 找到值得参与的讨论，生成回复草稿。" }, href: "https://landing.x-pilot.social/", image: "/project-media/x-pilot-logo.webp", tone: "blue" },
+  { id: "snapseeker", title: "SnapSeeker", description: { en: "Research competitors and turn an idea into an MVP brief.", zh: "调研竞品，把想法整理成 MVP 需求简报。" }, href: "https://seeker.x-pilot.social/", image: "/project-media/snapseeker-home.webp", tone: "ink" },
+  { id: "producthot", title: "ProductHot", description: { en: "Find product ideas across launch sites and developer communities.", zh: "从产品发布站和开发者社区发现产品机会。" }, href: "https://www.producthot.top/", image: "/project-media/producthot-logo.svg", tone: "paper" },
+  { id: "prompttweets", title: "PromptTweets", description: { en: "Browse AI image prompts shared on X.", zh: "浏览 X 上分享的 AI 绘图提示词。" }, href: "https://prompt-tweets.x-pilot.social/", image: "/project-media/prompt-tweets-logo.webp", tone: "orange" },
+  { id: "xiao-gecko", title: "Xiao Gecko Illustrations", description: { en: "Turn abstract ideas into illustrated scenes.", zh: "把抽象概念画成具体场景。" }, href: "https://github.com/xDylanLong/xiao-gecko-illustrations", image: "/project-media/xiao-gecko-logo.webp", tone: "orange" },
+  { id: "dylan-video-to-srt", title: "Dylan Video to SRT", description: { en: "Transcribe Douyin videos locally into Chinese subtitles.", zh: "在本地把抖音视频转成中文字幕。" }, href: "https://github.com/xDylanLong/dylan-video-to-srt", image: "/project-media/dylan-video-to-srt-cover.webp", tone: "orange" },
+  { id: "dylan-content-review", title: "Dylan Content Review", description: { en: "Review topics, titles, and scripts before publishing.", zh: "发布前检查选题、标题和脚本。" }, href: "https://github.com/xDylanLong/dylan-content-review", image: "/project-media/dylan-content-review-cover.webp", tone: "blue" },
+  { id: "dylan-content-creation", title: "Dylan Content Creation", description: { en: "Turn technical ideas into clear articles and scripts.", zh: "把技术想法写成易读的文章和口播。" }, href: "https://github.com/xDylanLong/dylan-content-creation", image: "/project-media/dylan-content-creation-cover.webp", tone: "paper" },
+  { id: "dylan-cover-generator", title: "Dylan Cover Generator", description: { en: "Make vertical covers for social posts.", zh: "制作社媒竖版封面。" }, href: "https://github.com/xDylanLong/dylan-cover-generator", image: "/project-media/dylan-cover-generator-cover.webp", tone: "orange" },
+  { id: "dylan-image-cleaner", title: "Dylan Image Cleaner", description: { en: "Remove metadata from local images and videos.", zh: "清理本地图片和视频的元数据。" }, href: "https://github.com/xDylanLong/dylan-image-cleaner", image: "/project-media/dylan-image-cleaner-cover.webp", tone: "ink" },
+  { id: "dylan-auto-publish", title: "Dylan Auto Publish", description: { en: "Automate repeatable steps in social publishing.", zh: "自动执行重复的社媒发布步骤。" }, href: "https://github.com/xDylanLong/dylan-auto-publish", image: "/project-media/dylan-auto-publish-cover.webp", tone: "blue" },
+  { id: "dylan-countdown", title: "Dylan Countdown Video", description: { en: "Create countdown and focus videos.", zh: "制作倒计时和专注视频。" }, href: "https://github.com/xDylanLong/dylan-countdown-video", image: "/project-media/dylan-countdown-cover.webp", tone: "paper" },
+  { id: "xiaomi-band", title: "Xiaomi Band Codex Notify", description: { en: "Send computer task notifications to a Xiaomi Band.", zh: "把电脑任务通知发到小米手环。" }, href: "https://github.com/xDylanLong/xiaomi-band-codex-notify", image: "/project-media/xiaomi-band-cover.webp", tone: "orange" },
+];
 
 export const siteCopy = {
   en: {
-    shared: { badgeAlt: "The small gecko badge" },
-    nav: { home: "Home", projects: "Projects", about: "About", contact: "Contact", language: "中文" },
-    audio: { play: "Play ocean ambience", pause: "Pause ocean ambience", label: "Ocean" },
-    footer: { line: "Building useful things with AI, one wave at a time.", rights: "© 2026 Dylan Long" },
-    home: { eyebrow: "Founder of SnapSnap", title: "I build AI Products\nfor real work,\nnot just a toy.", description: [{ lead: "I build social-media AI products", trust: "from content review to publishing workflows." }, { lead: "I help companies get more done with AI", trust: "with repeatable workflows, not demos." }, { lead: "I run a creator channel", trust: "sharing the path from idea to profitable product." }, { lead: "Interested? Find me below", trust: "follow the work in public." }], projectsCta: "Explore projects", contactCta: "Get in touch", socialLabel: "Find Dylan online", heroAlt: "Dylan Long surfing a hand-drawn wave while vibe coding on a MacBook", heroCaption: "Building an AI product is a little like surfing: read the wave, make the move, keep going.\nThe heart of surfing is finding patterns in randomness, catching the opportunity, and mastering the rhythm—miss it, and the wave is already gone.", personalEyebrow: "Dylan Long", personalTag: "The builder", personalTitle: "7 years of AI experience.", personalDescription: "Before ChatGPT 2.5, I was already hand-building the Transformer architecture. I thought it was a powerful framework, and I have been exploring what AI can become ever since. I have taken AI products from 0 to 1, testing cold starts, customer acquisition, and marketing in both domestic and international markets.", personalImageAlt: "Dylan Long surfing while building an AI product", experienceStats: [{ value: "7y", label: "AI" }, { value: "2y", label: "Hardware" }, { value: "5y", label: "Software" }, { value: "2y", label: "Product" }], roleLabel: "Dylan's path", roles: ["Big-tech frontend lead", "Product manager", "North American AI founder"], companyEyebrow: "SnapSnap", companyTag: "The company", companyTitle: "AI that helps people do real work.", companyDescription: "SnapSnap was born in the GPT-3.5 era. We started with an AI camera for automatic composition, then moved through market research, social-media automation, and automated customer acquisition.", companyPath: ["AI automatic-composition camera", "AI market research", "Social-media automation", "Automated customer acquisition"], missionLabel: "Our mission", mission: "Make AI truly more effective — never just an AI toy.", companyImageAlt: "The SnapSnap team exploring an AI product", introEyebrow: "A short introduction", introTitle: "SnapSnap is the company. This is the notebook.", introDescription: "I have built products around content, automation, AI employees, and the small operating systems that help people do better work.", badgeLabel: "Dylan / SnapSnap", featuredEyebrow: "Selected from 2026", featuredTitle: "Projects", featuredDescription: "Seven products I am actively building across AI employees, developer tools, product discovery, and social publishing.", allProjects: "See all projects", sceneEyebrow: "Currently exploring", sceneTitle: "Building in public, learning in motion.", sceneDescription: "Some projects live at a landing page; others live in public repositories. The thread between them is simple: turn a hard idea into something people can actually use.", sceneAlt: "Dylan Long working on a laptop while surfing", aboutCta: "More about me" },
-    projects: { eyebrow: "Projects", title: "A current map of what I am making.", openLabel: "Projects + public repos", count: "projects" },
-    about: { eyebrow: "About Dylan", title: "Founder, builder, and social-media AI experimenter.", description: "I am the founder of SnapSnap. I have built AI products around social media, helped enterprises put AI into real workflows, and am now trying to build a personal-media account with the same experimental mindset.", founderTitle: "SnapSnap", founderDescription: "A company for turning AI from a demo into a useful teammate, product, or operating habit.", enterpriseTitle: "AI enablement", enterpriseDescription: "I work with teams on the gap between an AI idea and a workflow that people can repeat.", creatorTitle: "The next experiment", creatorDescription: "I am exploring what happens when product building, social-media learning, and a public notebook live together.", macAlt: "Dylan Long working on a laptop while balancing on a surfboard", teamAlt: "SnapSnap team meeting in a café" },
-    contact: { eyebrow: "Contact", title: "Have a useful problem to work on?", description: "Email is the best place to start. You can also find me across the platforms below.", emailLabel: "Email Dylan", socialTitle: "Elsewhere online", socialDescription: "Product notes, social experiments, open-source work, and whatever is currently on the board.", copyEmail: "Copy email", copied: "Copied" },
+    nav: { home: "Home", projects: "Projects", contact: "Contact", navigation: "Primary navigation", skip: "Skip to content", language: "中文", switchLanguage: "切换到中文" },
+    audio: { label: "Ocean ambience", error: "Audio could not play. Please try again." },
+    home: {
+      eyebrow: "Founder of SnapSnap",
+      title: "I build AI products for real work.",
+      intro: "I build tools for video, search, and everyday workflows.",
+      viewWork: "Explore projects",
+      socialLabel: "Find Dylan online",
+      heroAlt: "Dylan arranging colorful prototype pieces at a workbench by the ocean",
+      heroCaption: "From a real problem to a prototype people can try.",
+      storyLabel: "About Dylan and SnapSnap",
+      personalTitle: "7 years in AI",
+      personalDescription: "My work spans hardware, software, and product. I build AI products from scratch and test them with users.",
+      personalImageAlt: "Dylan pinning a prototype card to a board",
+      hardwareImageAlt: "Dylan adjusting a camera prototype",
+      creatorImageAlt: "Dylan recording a tutorial",
+      experienceStats: [{ value: "7y", label: "AI" }, { value: "2y", label: "Hardware" }, { value: "5y", label: "Software" }, { value: "2y", label: "Product" }],
+      roleLabel: "Dylan’s experience",
+      roles: ["Frontend lead", "Product manager", "AI founder"],
+      companyDescription: "We started with an AI camera, then explored research, social media automation, and customer acquisition.",
+      companyPath: ["AI camera", "Market research", "Social media automation", "Customer acquisition"],
+      companyImageAlt: "Dylan and the SnapSnap team reviewing a prototype",
+      experimentImageAlt: "Dylan fitting a colorful part onto a small wheeled prototype",
+      featuredTitle: "Selected projects",
+      allProjects: "All projects",
+      sceneTitle: "Build in public",
+      sceneDescription: "I share how I build and test ideas on GitHub and X.",
+      sceneAlt: "Dylan setting a colorful paper boat onto the sea",
+    },
+    projects: { title: "Projects", agents: "Autonomous AI agents", video: "Video tools", products: "Other products", repos: "Open source", sections: "Project sections" },
+    contact: { title: "Get in touch", emailLabel: "Email Dylan", socialTitle: "Online", copyEmail: "Copy email", copied: "Email copied.", copyError: "Couldn’t copy. You can select the email address or open it in your mail app." },
   },
   zh: {
-    shared: { badgeAlt: "小壁虎徽章" },
-    nav: { home: "首页", projects: "项目", about: "关于我", contact: "联系我", language: "EN" },
-    audio: { play: "播放海浪环境音", pause: "暂停海浪环境音", label: "海浪" },
-    footer: { line: "用 AI 做有用的东西，一次乘一朵浪。", rights: "© 2026 Dylan Long" },
-    home: { eyebrow: "SnapSnap 创始人", title: "我做 AI 产品\n服务真实工作，\n不只是玩具。", description: [{ lead: "做过 AI 企业赋能", trust: "基于现有业务工作流，融入 AI 提效" }, { lead: "我正在做一个自媒体频道", trust: "｜教大家从想法到赚钱产品全流程" }, { lead: "感兴趣的话，可以在下方找到我", trust: "｜Build in Public" }, { lead: "做过多个社媒相关的 AI 产品", trust: "｜自动运营，自动获客，内容生成等" }], projectsCta: "看看项目", contactCta: "联系我", socialLabel: "在社交平台找到我", heroAlt: "Dylan Long 一边冲浪一边用 MacBook 做 vibe coding", heroCaption: "做 AI 产品有点像冲浪：读懂浪，做出动作，然后继续向前。\n冲浪最核心的点，是从随机中找到规律，抓住机会，掌控规律。\n一旦错过机会，浪就走远了。", personalEyebrow: "Dylan Long", personalTag: "个人经历", personalTitle: "7 年 AI 经验。", personalDescription: "在 ChatGPT 2.5 之前，我就已经手搓过 Transformer 架构。我认为这是一个很好的框架，所以从那以后一直在探索 AI 的可能性。我擅长从 0 到 1 跑通产品，也在国内外市场尝试过 AI 产品的冷启动、获客和 Marketing。", personalImageAlt: "Dylan Long 一边冲浪一边做 AI 产品", experienceStats: [{ value: "7 年", label: "AI" }, { value: "2 年", label: "硬件开发" }, { value: "5 年", label: "软件开发" }, { value: "2 年", label: "产品" }], roleLabel: "Dylan 的经历路径", roles: ["大厂前端负责人", "产品经理", "北美 AI 公司创始人"], companyEyebrow: "SnapSnap", companyTag: "公司简介", companyTitle: "真正让 AI 提效。", companyDescription: "SnapSnap 诞生于 GPT-3.5 的时代。最初我们想做一个 AI 自动构图的相机，后来转向市场调研 AI、社媒自动化 AI，再到自动获客产品，经历过多次转型。", companyPath: ["AI 自动构图相机", "市场调研 AI 产品", "社媒自动化 AI 产品", "自动获客产品"], missionLabel: "我们的使命", mission: "让 AI 真正提效，而不是做一个 AI 玩具。", companyImageAlt: "SnapSnap 团队一起探索 AI 产品", introEyebrow: "简单介绍", introTitle: "SnapSnap 是公司，这里是我的工作笔记。", introDescription: "我一直在内容、自动化、AI 员工和个人工作系统之间做产品，把难懂的东西变成能真正使用的东西。", badgeLabel: "Dylan / SnapSnap", featuredEyebrow: "2026 年精选", featuredTitle: "项目", featuredDescription: "我正在持续更新的 7 个项目，包含产品 Landing 和公开仓库，分布在 AI 员工、开发者工具、内容系统和社媒发布之间。", allProjects: "查看全部项目", sceneEyebrow: "正在尝试", sceneTitle: "一边 Build in Public，一边继续学习。", sceneDescription: "有些项目通过 Landing 介绍，有些项目直接公开仓库。它们之间的共同点很简单：把难懂的东西做成别人真的能用的东西。", sceneAlt: "Dylan Long 在冲浪时用笔记本电脑工作", aboutCta: "更多关于我" },
-    projects: { eyebrow: "Projects", title: "这是我正在做的事情地图。", openLabel: "项目与公开仓库", count: "个项目" },
-    about: { eyebrow: "关于 Dylan", title: "创始人、产品构建者，也在做社媒 AI 实验。", description: "我是 SnapSnap 创始人，做过很多和社交媒体相关的 AI 产品，也帮助企业把 AI 放进真实工作流。现在，我正在用同样的实验心态尝试做一个自媒体账号。", founderTitle: "SnapSnap", founderDescription: "让 AI 从一个演示，变成真正有用的同事、产品或工作习惯。", enterpriseTitle: "企业 AI 赋能", enterpriseDescription: "帮助团队解决从 AI 想法到可重复工作流之间的距离。", creatorTitle: "下一个实验", creatorDescription: "看看产品制作、社媒学习和公开记录放在一起，会发生什么。", macAlt: "Dylan Long 在冲浪板上抱着电脑工作", teamAlt: "SnapSnap 团队在咖啡店开会" },
-    contact: { eyebrow: "联系我", title: "有一个值得一起解决的问题？", description: "最好的方式是给我发邮件，也可以在下面这些平台找到我。", emailLabel: "给 Dylan 发邮件", socialTitle: "其他社媒渠道", socialDescription: "产品记录、社媒实验、开源项目，以及最近正在冲的浪。", copyEmail: "复制邮箱", copied: "已复制" },
+    nav: { home: "首页", projects: "项目", contact: "联系", navigation: "主导航", skip: "跳到正文", language: "EN", switchLanguage: "Switch to English" },
+    audio: { label: "海浪环境音", error: "音频未能播放，请重试。" },
+    home: {
+      eyebrow: "SnapSnap 创始人",
+      title: "我做能用在真实工作里的 AI 产品。",
+      intro: "目前在做视频制作、搜索优化和日常工作流工具。",
+      viewWork: "看项目",
+      socialLabel: "在社交平台找到 Dylan",
+      heroAlt: "Dylan 在海边工作台上组装彩色原型",
+      heroCaption: "从真实问题出发，做一版让人上手试的原型。",
+      storyLabel: "关于 Dylan 和 SnapSnap",
+      personalTitle: "7 年 AI 经验",
+      personalDescription: "做过硬件、软件和产品，从零做过 AI 产品，也在国内外市场验证过。",
+      personalImageAlt: "Dylan 把原型卡片钉到展板上",
+      hardwareImageAlt: "Dylan 调试相机原型",
+      creatorImageAlt: "Dylan 录制教程",
+      experienceStats: [{ value: "7 年", label: "AI" }, { value: "2 年", label: "硬件" }, { value: "5 年", label: "软件" }, { value: "2 年", label: "产品" }],
+      roleLabel: "Dylan 的工作经历",
+      roles: ["前端负责人", "产品经理", "AI 公司创始人"],
+      companyDescription: "我们从一台 AI 相机做起，后来尝试了市场调研、社媒自动化和自动获客。",
+      companyPath: ["AI 相机", "市场调研", "社媒自动化", "自动获客"],
+      companyImageAlt: "Dylan 和 SnapSnap 团队一起讨论原型",
+      experimentImageAlt: "Dylan 给带轮子的原型装上彩色零件",
+      featuredTitle: "核心项目",
+      allProjects: "全部项目",
+      sceneTitle: "公开记录做产品的过程",
+      sceneDescription: "我在 GitHub 和 X 分享怎么把想法做出来，再交给用户试。",
+      sceneAlt: "Dylan 把一艘彩色纸帆船放入海中",
+    },
+    projects: { title: "项目", agents: "自主运行的 AI Agent", video: "视频工具", products: "其他产品", repos: "开源项目", sections: "项目分类" },
+    contact: { title: "联系我", emailLabel: "给 Dylan 发邮件", socialTitle: "社交账号", copyEmail: "复制邮箱", copied: "已复制邮箱。", copyError: "复制失败。可以选中地址手动复制，或点开邮件应用。" },
   },
 } as const;

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Loretry L">
+  <title>Loretry L</title>
+  <rect width="96" height="96" rx="19" fill="#E7EBDF"/>
+  <g transform="translate(7 3) scale(.94)">
+  <path fill="#25362B" d="M16 14H46V20H37V65H50Q61 65 64 51H70L68 73H16V67H24V20H16Z"/>
+  <path fill="#B4692F" d="M23 82H65Q68 82 68 85Q68 88 65 88H23Q20 88 20 85Q20 82 23 82Z"/>
+  </g>
+</svg>

@@ -4,7 +4,7 @@ import test from "node:test";
 
 const root = new URL("../", import.meta.url);
 
-test("second screen presents Dylan and SnapSnap as two side-by-side introductions", async () => {
+test("introduces Dylan and SnapSnap and preserves the home artwork", async () => {
   const [page, data, styles] = await Promise.all([
     readFile(new URL("app/page.tsx", root), "utf8"),
     readFile(new URL("app/site-data.ts", root), "utf8"),
@@ -14,23 +14,20 @@ test("second screen presents Dylan and SnapSnap as two side-by-side introduction
   assert.match(page, /story-section/);
   assert.match(page, /story-panel-personal/);
   assert.match(page, /story-panel-company/);
-  assert.match(page, /aria-label=\{language === "zh" \? "Dylan Long 与 SnapSnap" : "Dylan Long and SnapSnap"\}/);
+  assert.match(page, /aria-label=\{copy.storyLabel\}/);
   assert.doesNotMatch(page, /story-brand-lockup/);
   assert.match(page, /personal-name/);
   assert.doesNotMatch(page, /company-heading/);
   assert.doesNotMatch(page, /story-brand-mission/);
   assert.match(page, /experience-grid/);
   assert.match(page, /company-path/);
-  assert.match(page, /dylanlong-standing-board\.png/);
-  assert.match(page, /dylanlong-standing-beach\.png/);
-  assert.match(page, /dylanlong-standing-workspace\.png/);
-  assert.match(data, /7 years of AI experience/);
-  assert.match(page, /DylanLong/);
-  assert.match(data, /from 0 to 1/);
-  assert.match(data, /从 0 到 1/);
+  assert.match(page, /\/dylan-ip\/prototype-wall\.webp/);
+  assert.match(page, /\/dylan-ip\/camera-bench\.webp/);
+  assert.match(page, /\/dylan-ip\/creator-desk\.webp/);
+  assert.match(data, /7 years in AI/);
+  assert.match(page, /Dylan Long/);
   assert.doesNotMatch(styles, /\.story-brand-lockup/);
   assert.match(styles, /\.personal-name/);
-  assert.match(data, /让 AI 真正提效/);
   assert.match(styles, /\.story-section[^}]*grid-template-columns/);
   assert.match(styles, /\.company-path/);
 });

@@ -1,69 +1,57 @@
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
-const templateRoot = new URL("../", import.meta.url);
-
 async function render(pathname = "/") {
-  const workerUrl = new URL("../.vercel/output/functions/__server.func/index.mjs", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}-${pathname}`);
-  const { default: worker } = await import(workerUrl.href);
-  return worker.fetch(new Request(`http://localhost${pathname}`, { headers: { accept: "text/html" } }), { waitUntil() {} });
+  const { default: worker } = await import("../.vercel/output/functions/__server.func/index.mjs");
+  return worker.fetch(new Request(`https://www.whoisdylanlong.com${pathname}`, { headers: { accept: "text/html" } }), { waitUntil() {} });
 }
 
-test("server-renders the English-first personal homepage", async () => {
+const projectNames = ["SEO Super Agent", "GEO Super Agent", "Launchry", "Loretry", "Scenry"];
+
+test("server-renders the English homepage with an in-page project link", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
   assert.match(html, /<title>Dylan Long - Founder of SnapSnap<\/title>/i);
-  assert.match(html, /class="site-frame"/);
-  assert.match(html, /Founder of SnapSnap/);
-  assert.match(html, /Explore projects/);
-  assert.match(html, /中文/);
-  assert.match(html, /dylanlong-character-surf\.png/);
-  assert.match(html, /dylanlong-mac-surf\.png/);
-  assert.match(html, /dylanlong-pet-badge\.png/);
-  assert.match(html, /social\/douyin\.svg/);
-  assert.match(html, /social\/xiaohongshu\.svg/);
-  assert.doesNotMatch(html, /href="\/about"/);
-  assert.doesNotMatch(html, />\s*About\s*<|>\s*关于我\s*</);
-  assert.doesNotMatch(html, /statement-section|approach-section|关于我的工作方式|我做产品，也做内容/);
-  assert.doesNotMatch(html, /yourname\.com|your-handle|codex-preview/i);
+  assert.match(html, /href="#main-content"/);
+  assert.match(html, /href="#featured-projects">Explore projects/);
+  assert.match(html, /id="featured-projects"/);
+  assert.match(html, /<img[^>]*src="\/dylan-ip\/workbench-cover\.webp"/);
+  assert.match(html, /<img[^>]*src="\/dylan-ip\/launch-by-sea\.webp"/);
+  assert.match(html, /<img[^>]*src="\/dylan-ip\/avatar\.webp"/);
+  assert.match(html, /24\/7 autonomous AI agent/);
+  for (const name of projectNames) assert.ok(html.includes(`>${name}`), name);
+  assert.doesNotMatch(html, /href="\/about"|href="https:\/\/www\.(?:douyin|xiaohongshu)\.com\//);
 });
 
-test("server-renders all site routes and the dense project grid", async () => {
-  for (const pathname of ["/projects", "/contact"]) {
+test("each public route has its own canonical URL and title", async () => {
+  for (const [pathname, title] of [["/", "Dylan Long - Founder of SnapSnap"], ["/projects", "Projects | Dylan Long"], ["/contact", "Contact | Dylan Long"]]) {
     const response = await render(pathname);
     assert.equal(response.status, 200, pathname);
     const html = await response.text();
-    assert.match(html, /class="site-header"/);
-    assert.match(html, /class="site-footer"/);
+    assert.ok(html.includes(`<title>${title}</title>`), pathname);
+    assert.ok(html.includes(`rel="canonical" href="https://www.whoisdylanlong.com${pathname}"`), pathname);
+    assert.ok(html.includes(`property="og:url" content="https://www.whoisdylanlong.com${pathname}"`), pathname);
   }
-  const aboutResponse = await render("/about");
-  assert.equal(aboutResponse.status, 404, "/about should no longer exist");
-  const projectsHtml = await (await render("/projects")).text();
-  assert.equal((projectsHtml.match(/class="project-card"/g) ?? []).length, 16);
-  assert.match(projectsHtml, /dsh-snapmarketing/);
-  assert.match(projectsHtml, /Open source/);
-  assert.doesNotMatch(projectsHtml, /Private|私有/);
-  assert.doesNotMatch(projectsHtml, /safeclaw-private|surfing-os|hyperframe-lab|social-media-lab/);
+  assert.equal((await render("/about")).status, 404);
 });
 
-test("contact data and starter infrastructure are correct", async () => {
-  const contactHtml = await (await render("/contact")).text();
-  assert.match(contactHtml, /xdylanlong@gmail\.com/);
-  assert.match(contactHtml, /Copy email/);
-  const [page, layout, packageJson] = await Promise.all([
-    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../package.json", import.meta.url), "utf8"),
-  ]);
-  assert.match(page, /export default function Home/);
-  assert.doesNotMatch(page, /SkeletonPreview|_sites-preview|codex-preview/);
-  assert.match(layout, /Founder of SnapSnap/);
-  assert.doesNotMatch(layout, /Starter Project|codex-preview|_sites-preview/);
-  assert.doesNotMatch(packageJson, /react-loading-skeleton/);
-  await assert.rejects(access(new URL("app/_sites-preview", templateRoot)));
-  await assert.rejects(access(new URL("app/about/page.tsx", templateRoot)));
+test("project catalog preserves prior work and exposes the five new projects", async () => {
+  const html = await (await render("/projects")).text();
+  assert.equal((html.match(/class="project-card"/g) ?? []).length, 19);
+  assert.equal((html.match(/<article[^>]+class="project-card project-card-agent /g) ?? []).length, 2);
+  for (const id of ["agents", "video", "products", "open-source"]) {
+    assert.ok(html.includes(`href="#${id}"`) && html.includes(`id="${id}"`), id);
+  }
+  assert.match(html, /dsh-snapmarketing/);
+  assert.match(html, /Open source/);
+  assert.doesNotMatch(html, /safeclaw-private|surfing-os|hyperframe-lab|social-media-lab/);
+});
+
+test("contact exposes the email and accessible copy status", async () => {
+  const html = await (await render("/contact")).text();
+  assert.match(html, /href="mailto:xdylanlong@gmail\.com"/);
+  assert.match(html, /Copy email/);
+  assert.match(html, /<p class="copy-status" role="status">/);
 });

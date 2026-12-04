@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-
-const siteUrl = "https://www.whoisdylanlong.com";
+import { siteUrl } from "./site-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

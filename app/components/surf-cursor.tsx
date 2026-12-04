@@ -10,43 +10,49 @@ export function SurfCursor() {
 
   useEffect(() => {
     const cursor = cursorRef.current;
-    if (!cursor || !window.matchMedia("(pointer: fine)").matches) return;
+    if (!cursor) return;
 
+    const motion = window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
     let frame = 0;
-    const move = (event: PointerEvent) => {
+    let x = 0;
+    let y = 0;
+
+    function hide() {
+      window.cancelAnimationFrame(frame);
+      frame = 0;
+      cursor?.classList.remove("is-active");
+    }
+
+    function move(event: PointerEvent) {
+      if (!motion.matches || event.pointerType !== "mouse" ||
+          !(event.target instanceof Element) || !event.target.closest(".hero-image-frame")) {
+        hide();
+        return;
+      }
+      x = event.clientX - SURFBOARD_HOTSPOT.x;
+      y = event.clientY - SURFBOARD_HOTSPOT.y;
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
-        cursor.style.transform = `translate3d(${event.clientX - SURFBOARD_HOTSPOT.x}px, ${event.clientY - SURFBOARD_HOTSPOT.y}px, 0)`;
         frame = 0;
+        cursor?.style.setProperty("transform", `translate3d(${x}px, ${y}px, 0)`);
+        cursor?.classList.add("is-active");
       });
-      cursor.classList.remove("is-hidden");
-    };
-    const clickStart = () => cursor.classList.add("is-clicking");
-    const clickEnd = () => cursor.classList.remove("is-clicking");
-    const hide = () => cursor.classList.add("is-hidden");
-    const show = () => cursor.classList.remove("is-hidden");
+    }
 
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerdown", clickStart);
-    window.addEventListener("pointerup", clickEnd);
-    window.addEventListener("pointercancel", clickEnd);
-    window.addEventListener("pointerleave", hide);
-    window.addEventListener("pointerenter", show);
-
+    window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("blur", hide);
+    motion.addEventListener("change", hide);
     return () => {
       window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerdown", clickStart);
-      window.removeEventListener("pointerup", clickEnd);
-      window.removeEventListener("pointercancel", clickEnd);
-      window.removeEventListener("pointerleave", hide);
-      window.removeEventListener("pointerenter", show);
-      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("blur", hide);
+      motion.removeEventListener("change", hide);
+      hide();
     };
   }, []);
 
   return (
     <div ref={cursorRef} className="surf-cursor" aria-hidden="true">
-      <div className="surf-cursor-board"><Image src="/surfboard-cursor.svg" alt="" width={48} height={16} unoptimized /></div>
+      <Image src="/surfboard-cursor.svg" alt="" width={48} height={16} unoptimized />
     </div>
   );
 }

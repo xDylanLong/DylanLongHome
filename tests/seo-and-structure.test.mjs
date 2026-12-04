@@ -8,11 +8,9 @@ test("declares a complete site identity in metadata and JSON-LD", async () => {
   const layout = await readFile(new URL("app/layout.tsx", root), "utf8");
 
   assert.match(layout, /metadataBase:\s*new URL\(siteUrl\)/);
-  assert.match(layout, /alternates:\s*\{\s*canonical:\s*"\/"/s);
-  assert.match(layout, /openGraph:\s*\{/);
-  assert.match(layout, /twitter:\s*\{/);
+  assert.match(layout, /pageMetadata\(siteTitle, siteDescription, "\/"\)/);
   assert.match(layout, /manifest:\s*"\/manifest\.webmanifest"/);
-  assert.match(layout, /url:\s*"\/favicon\.svg"/);
+  assert.match(layout, /url:\s*"\/dylan-ip\/icon\.png"/);
   assert.match(layout, /application\/ld\+json/);
   assert.match(layout, /"@graph"/);
   assert.match(layout, /sameAs:/);
@@ -27,17 +25,17 @@ test("ships crawlable robots, sitemap, and install metadata routes", async () =>
 
   assert.match(robots, /sitemap\.xml/);
   assert.match(robots, /allow:\s*"\/"/);
-  assert.match(sitemap, /www\.whoisdylanlong\.com/);
+  assert.match(sitemap, /siteUrl/);
   assert.match(sitemap, /\/projects/);
   assert.match(sitemap, /\/contact/);
   assert.match(manifest, /short_name/);
-  assert.match(manifest, /dylanlong-pet-badge\.png/);
-  await assert.doesNotReject(access(new URL("public/favicon.svg", root)));
+  assert.match(manifest, /dylan-ip\/icon\.png/);
+  await assert.doesNotReject(access(new URL("public/dylan-ip/icon.png", root)));
 });
 
 test("keeps the shared shell semantically complete without adding visible UI", async () => {
   const chrome = await readFile(new URL("app/components/site-chrome.tsx", root), "utf8");
 
-  assert.match(chrome, /<main id="main-content" className="site-content">\{children\}<\/main>/);
+  assert.match(chrome, /<main id="main-content" className="site-content" tabIndex=\{-1\}>\{children\}<\/main>/);
   assert.match(chrome, /aria-current=\{pathname === href \? "page" : undefined\}/);
 });

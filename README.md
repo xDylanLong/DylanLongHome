@@ -11,7 +11,8 @@ Dylan Long's personal homepage, built with vinext and deployed to Vercel.
 ```bash
 pnpm install
 pnpm dev
-pnpm build
+pnpm build:local
+pnpm start
 ```
 
 ## Project Shape
@@ -24,7 +25,8 @@ pnpm build
 
 - `pnpm dev`: start local development
 - `pnpm build`: create the Vercel deployment output
-- `pnpm test`: build the site and verify rendered HTML
+- `pnpm build:local` and `pnpm start`: build and serve a local production preview
+- `pnpm test`: type-check, build, and run all site tests
 - `pnpm lint`: lint source files without scanning generated output
 
 ## Learn More

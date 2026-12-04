@@ -1,12 +1,38 @@
 "use client";
 
-import Link from "next/link";
 import { useLanguage } from "../components/language-provider";
 import { ProjectCard } from "../components/project-card";
-import { projects, siteCopy } from "../site-data";
+import { coreAgents, otherProjects, siteCopy, videoProjects } from "../site-data";
+
+const productProjects = otherProjects.filter(project => !project.href?.startsWith("https://github.com/"));
+const openSourceProjects = otherProjects.filter(project => project.href?.startsWith("https://github.com/"));
 
 export default function ProjectsPage() {
   const { language } = useLanguage();
   const copy = siteCopy[language].projects;
-  return <div className="route-page projects-page"><section className="page-intro"><p className="eyebrow">{copy.eyebrow}</p><h1>{copy.title}</h1><div className="project-count"><strong>{projects.length}</strong><span>{copy.count}</span><span className="count-divider" /><span>{copy.openLabel}</span></div></section><section className="project-grid project-grid-all" aria-label="Projects">{projects.map((project) => <ProjectCard key={project.id} project={project} language={language} />)}</section><div className="route-bottom-link"><Link className="text-link" href="/contact">{siteCopy[language].contact.title} ↗</Link></div></div>;
+  const sections = [
+    { id: "agents", title: copy.agents, projects: coreAgents },
+    { id: "video", title: copy.video, projects: videoProjects },
+    { id: "products", title: copy.products, projects: productProjects },
+    { id: "open-source", title: copy.repos, projects: openSourceProjects },
+  ];
+
+  return (
+    <div className="projects-page">
+      <div className="page-intro">
+        <h1>{copy.title}</h1>
+        <nav className="project-navigation" aria-label={copy.sections}>
+          {sections.map(({ id, title }) => <a key={id} href={`#${id}`}>{title}</a>)}
+        </nav>
+      </div>
+      {sections.map(({ id, title, projects }) => (
+        <section id={id} key={id} className="project-section" aria-labelledby={`${id}-title`}>
+          <h2 id={`${id}-title`}>{title}</h2>
+          <div className={id === "agents" ? "project-grid agent-grid" : id === "video" ? "project-grid video-grid" : "project-grid"}>
+            {projects.map(project => <ProjectCard key={project.id} project={project} language={language} />)}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
 }
