@@ -21,6 +21,7 @@ test("server-renders the English homepage with an in-page project link", async (
   assert.match(html, /<img[^>]*src="\/dylan-ip\/launch-by-sea\.webp"/);
   assert.match(html, /<img[^>]*src="\/dylan-ip\/avatar\.webp"/);
   assert.match(html, /24\/7 autonomous AI agent/);
+  assert.equal((html.match(/href="mailto:support@snapsnaplabs\.com"/g) ?? []).length, 1);
   for (const name of projectNames) assert.ok(html.includes(`>${name}`), name);
   assert.doesNotMatch(html, /href="\/about"|href="https:\/\/www\.(?:douyin|xiaohongshu)\.com\//);
 });
@@ -41,6 +42,7 @@ test("project catalog preserves prior work and exposes the five new projects", a
   const html = await (await render("/projects")).text();
   assert.equal((html.match(/class="project-card"/g) ?? []).length, 19);
   assert.equal((html.match(/<article[^>]+class="project-card project-card-agent /g) ?? []).length, 2);
+  assert.equal((html.match(/href="mailto:support@snapsnaplabs\.com"/g) ?? []).length, 1);
   for (const id of ["agents", "video", "products", "open-source"]) {
     assert.ok(html.includes(`href="#${id}"`) && html.includes(`id="${id}"`), id);
   }

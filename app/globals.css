@@ -391,7 +391,10 @@ a.project-card:hover { transform: translateY(-2px); }
 .project-card p { max-width: 52ch; color: var(--muted); font-size: 15px; line-height: 1.55; }
 .agent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .project-card-agent .project-card-body { padding: clamp(20px, 3vw, 32px); }
-.featured-section .agent-grid { margin-bottom: 20px; }
+.agent-contact { margin-top: 12px; color: var(--muted); font-size: 15px; }
+.agent-contact a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.agent-contact a:hover { color: var(--foreground); }
+.featured-section .agent-contact { margin-bottom: 20px; }
 
 .home-scene-section {
   display: grid;

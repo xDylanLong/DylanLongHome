@@ -77,7 +77,7 @@ export const siteCopy = {
       sceneDescription: "I share how I build and test ideas on GitHub and X.",
       sceneAlt: "Dylan setting a colorful paper boat onto the sea",
     },
-    projects: { title: "Projects", agents: "Autonomous AI agents", video: "Video tools", products: "Other products", repos: "Open source", sections: "Project sections" },
+    projects: { title: "Projects", agents: "Autonomous AI agents", agentContact: "Interested in these agents? Email", video: "Video tools", products: "Other products", repos: "Open source", sections: "Project sections" },
     contact: { title: "Get in touch", emailLabel: "Email Dylan", socialTitle: "Online", copyEmail: "Copy email", copied: "Email copied.", copyError: "Couldn’t copy. You can select the email address or open it in your mail app." },
   },
   zh: {
@@ -110,7 +110,7 @@ export const siteCopy = {
       sceneDescription: "我在 GitHub 和 X 分享怎么把想法做出来，再交给用户试。",
       sceneAlt: "Dylan 把一艘彩色纸帆船放入海中",
     },
-    projects: { title: "项目", agents: "自主运行的 AI Agent", video: "视频工具", products: "其他产品", repos: "开源项目", sections: "项目分类" },
+    projects: { title: "项目", agents: "自主运行的 AI Agent", agentContact: "对这两个 Agent 感兴趣？欢迎发邮件到", video: "视频工具", products: "其他产品", repos: "开源项目", sections: "项目分类" },
     contact: { title: "联系我", emailLabel: "给 Dylan 发邮件", socialTitle: "社交账号", copyEmail: "复制邮箱", copied: "已复制邮箱。", copyError: "复制失败。可以选中地址手动复制，或点开邮件应用。" },
   },
 } as const;

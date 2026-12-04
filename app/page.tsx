@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { AgentContact } from "./components/agent-contact";
 import { ProjectCard } from "./components/project-card";
 import { useLanguage } from "./components/language-provider";
 import { coreAgents, homeHeroImage, siteCopy, socialLinks, videoProjects } from "./site-data";
@@ -38,6 +39,7 @@ export default function Home() {
         <div className="project-grid agent-grid">
           {coreAgents.map(project => <ProjectCard key={project.id} project={project} language={language} />)}
         </div>
+        <AgentContact language={language} />
         <div className="project-grid video-grid">
           {videoProjects.map(project => <ProjectCard key={project.id} project={project} language={language} />)}
         </div>

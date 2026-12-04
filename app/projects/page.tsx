@@ -1,5 +1,6 @@
 "use client";
 
+import { AgentContact } from "../components/agent-contact";
 import { useLanguage } from "../components/language-provider";
 import { ProjectCard } from "../components/project-card";
 import { coreAgents, otherProjects, siteCopy, videoProjects } from "../site-data";
@@ -31,6 +32,7 @@ export default function ProjectsPage() {
           <div className={id === "agents" ? "project-grid agent-grid" : id === "video" ? "project-grid video-grid" : "project-grid"}>
             {projects.map(project => <ProjectCard key={project.id} project={project} language={language} />)}
           </div>
+          {id === "agents" && <AgentContact language={language} />}
         </section>
       ))}
     </div>
